@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.7] - 2026-12-07
+
+- **Added** necessary libs in 'src/lib'
+
+## [0.0.6] - 2026-12-07
+
+- **Updated** .gitgnore, so src/lib is not ignored anymore
+
 ## [0.0.5] - 2026-12-07
 
 - **Fixed CI typecheck failure (take 2)** — The `tsconfig.typecheck.json` with `moduleResolution: "node"` requires `baseUrl` to be set for path aliases (`@/*`) to resolve. Without `baseUrl`, TypeScript's Node resolution strategy ignores the `paths` mapping.
