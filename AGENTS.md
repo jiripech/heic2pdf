@@ -1,6 +1,7 @@
 # Agent rules
 
 ## Next.JS Agents
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ### This is NOT the Next.js you know

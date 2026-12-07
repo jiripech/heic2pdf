@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.3] - 2026-12-07
+
+### Fixed
+
+- **Fixed CI workflow tag checkout** — The `deploy.yml` workflow was using a stale tag `v0.1.2` for the reusable CI workflow call. Updated to reference the workflow file directly without a tag to always use the latest version.
+- **Fixed artifact name mismatch** — `.github/workflows/ci.yml` uploads artifact as `fina-pwa-build` but `.github/workflows/deploy.yml` downloads `heic2pdf-pwa-build`. Standardized both to use `heic2pdf-pwa-build`.
+
+### Changed
+
+- Updated `deploy.yml` to call CI workflow without a specific tag: `uses: ./.github/workflows/ci.yml` instead of `uses: ./.github/workflows/ci.yml@refs/tags/v0.1.2`
+
 ## [0.0.2] - 2026-12-07
 
 - **Added** `tsc-alias` to resolve path aliases after type checking
@@ -134,3 +145,4 @@ When cutting a new release, use this template:
 | **Patch** (0.0.Z) | Bug fixes, security patches, dependency updates, docs                     |
 
 Pre-releases use `-alpha.N`, `-beta.N`, `-rc.N` suffixes per SemVer.
+```

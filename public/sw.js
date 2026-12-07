@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heic2pdf-next-pwa-v0.0.1';
+const CACHE_NAME = 'heic2pdf-next-pwa-v0.0.3';
 const APP_SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/version.txt'];
 
 const CDN_ASSETS = ['https://docs.opencv.org/4.8.0/opencv.js'];

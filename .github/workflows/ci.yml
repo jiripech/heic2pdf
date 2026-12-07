@@ -87,7 +87,7 @@ jobs:
         id: upload
         uses: actions/upload-artifact@v7
         with:
-          name: fina-pwa-build
+          name: heic2pdf-pwa-build
           path: |
             dist/
             package.json
