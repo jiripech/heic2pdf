@@ -7,23 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.2] - 2026-12-07
 
-### Fixed
+- **Added** `tsc-alias` to resolve path aliases after type checking
 
-- Fixed CI pipeline typecheck failures caused by TypeScript path aliases (`@/*`) not being resolved by `tsc --noEmit`
-- Added `tsc-alias` to resolve path aliases after type checking
-- Fixed implicit `any` type errors in `DocScannerApp.tsx`:
+- **Fixed** CI pipeline typecheck failures caused by TypeScript path aliases (`@/*`) not being resolved by `tsc --noEmit`
+- **Fixed** implicit `any` type errors in `DocScannerApp.tsx`:
   - Added explicit `string` type for `msg` parameter in `loadOpenCvScript` callback
   - Added explicit `DocumentGroup` type for `g` parameter in `autoGroupPages` filter callback
 
-### Changed
-
-- Updated CI typecheck script to use `tsc --noEmit && tsc-alias` for proper path alias resolution
+- **Updated** CI typecheck script to use `tsc --noEmit && tsc-alias` for proper path alias resolution
 
 ## [0.0.1] - 2026-12-07
 
-### Notable changes
-
-- Hardened PHP upload endpoint (`public/api/upload.php`) with:
+- **Fixed** PHP upload endpoint (`public/api/upload.php`) hardened with:
   - Bearer token authentication (configurable via `UPLOAD_API_KEY`)
   - File size limits (configurable via `UPLOAD_MAX_SIZE_MB`, default 50 MB)
   - MIME type verification using `finfo` (PDF only)
@@ -108,30 +103,27 @@ When cutting a new release, use this template:
 ```markdown
 ## [X.Y.Z] - YYYY-MM-DD
 
-### Added
+- **Added new feature X**
+  - subfeature 1 of the feature X
+  - subfeature 2 of the feature X
+  - ...
 
-- New features
+- **Added** new feature Y
+  - subfeature 1 of the feature Y
+  - subfeature 2 of the feature Y
+  - ...
 
-### Changed
+- **Changed** something
+- **Changed** something else
 
-- Changes to existing functionality
+- **Deprecated** something from version `vA.B.C`
+  - reasons for removal ...
+  - to be removed in `vD.E.F`
 
-### Deprecated
+- **Fixed** a bug introduced in `vG.H.I`
+- **Fixed** vulnerability abc
 
-- Soon-to-be removed features
-
-### Removed
-
-- Removed features
-
-### Fixed
-
-- Bug fixes
-
-### Security
-
-- Vulnerability fixes
-```
+- **Updated** a fantastic feature to be even better
 
 ## Versioning Policy
 
