@@ -87,7 +87,10 @@ export function loadOpenCvScript(
   let hookAttached = false;
   const startedAt = Date.now();
 
-  if (typeof document !== 'undefined' && !document.querySelector(`script[src="${OPENCV_CDN_URL}"]`)) {
+  if (
+    typeof document !== 'undefined' &&
+    !document.querySelector(`script[src="${OPENCV_CDN_URL}"]`)
+  ) {
     const script = document.createElement('script');
     script.src = OPENCV_CDN_URL;
     script.async = true;
@@ -351,18 +354,8 @@ export function warpFromCorners(
   try {
     srcMat = cv.imread(imgSource);
     dstMat = new cv.Mat();
-    srcTri = cv.matFromArray(4, 1, cv.CV_32FC2, [
-      tl.x, tl.y,
-      tr.x, tr.y,
-      br.x, br.y,
-      bl.x, bl.y
-    ]);
-    dstTri = cv.matFromArray(4, 1, cv.CV_32FC2, [
-      0, 0,
-      targetW, 0,
-      targetW, targetH,
-      0, targetH
-    ]);
+    srcTri = cv.matFromArray(4, 1, cv.CV_32FC2, [tl.x, tl.y, tr.x, tr.y, br.x, br.y, bl.x, bl.y]);
+    dstTri = cv.matFromArray(4, 1, cv.CV_32FC2, [0, 0, targetW, 0, targetW, targetH, 0, targetH]);
 
     transformMat = cv.getPerspectiveTransform(srcTri, dstTri);
     cv.warpPerspective(
