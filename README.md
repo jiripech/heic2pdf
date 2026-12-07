@@ -238,6 +238,29 @@ See [LICENSE](LICENSE) for details.
   - `.github/workflows/deploy.yml` downloads `heic2pdf-pwa-build`
   - These should be made consistent if using the tag deploy workflow
 
+## CI Pipeline Fixes (v0.0.2)
+
+### TypeCheck Path Alias Resolution
+
+The CI pipeline's `typecheck` job was failing because `tsc --noEmit` does not resolve TypeScript path aliases (`@/*`) defined in `tsconfig.json`. These aliases are only handled by Next.js's bundler (Turbopack/webpack) during `next build`, not by the standalone TypeScript compiler.
+
+**Fix applied:**
+
+1. Added `tsc-alias` as a dev dependency to resolve path aliases after type checking
+
+2. Updated the `typecheck` script in `package.json`:
+
+   ```json
+   "typecheck": "tsc --noEmit && tsc-alias"
+   ```
+
+3. Fixed implicit `any` type errors in `src/components/DocScannerApp.tsx`:
+
+   - Added explicit `string` type for `msg` parameter in `loadOpenCvScript` callback
+   - Added explicit `DocumentGroup` type for `g` parameter in `autoGroupPages` filter callback
+
+The CI pipeline now runs successfully with proper TypeScript path alias resolution.
+
 ## Contributing
 
 1. Fork the repository

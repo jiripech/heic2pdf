@@ -42,7 +42,7 @@ export function DocScannerApp() {
         setCvReady(true);
         setStatus('Ready. Upload your HEIC or image documents.');
       },
-      (msg) => setStatus(msg)
+      (msg: string) => setStatus(msg)
     );
 
     return cancel;
@@ -135,7 +135,7 @@ export function DocScannerApp() {
     if (processedPages.length > 0) {
       const groupedBatch = autoGroupPages(processedPages);
       setGroups((prev) => [...prev, ...groupedBatch]);
-      const multiCount = groupedBatch.filter((g) => g.pages.length > 1).length;
+      const multiCount = groupedBatch.filter((g: DocumentGroup) => g.pages.length > 1).length;
       setStatus(
         multiCount > 0
           ? `Processed ${processedPages.length} page(s) into ${groupedBatch.length} document(s) (auto-grouped ${multiCount} multi-page doc).`

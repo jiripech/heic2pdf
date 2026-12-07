@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.2] - 2026-12-07
+
+### Fixed
+
+- Fixed CI pipeline typecheck failures caused by TypeScript path aliases (`@/*`) not being resolved by `tsc --noEmit`
+- Added `tsc-alias` to resolve path aliases after type checking
+- Fixed implicit `any` type errors in `DocScannerApp.tsx`:
+  - Added explicit `string` type for `msg` parameter in `loadOpenCvScript` callback
+  - Added explicit `DocumentGroup` type for `g` parameter in `autoGroupPages` filter callback
+
+### Changed
+
+- Updated CI typecheck script to use `tsc --noEmit && tsc-alias` for proper path alias resolution
+
 ## [0.0.1] - 2026-12-07
 
 ### Notable changes

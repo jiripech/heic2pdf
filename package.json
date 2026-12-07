@@ -1,6 +1,6 @@
 {
   "name": "heic2pdf",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,7 +11,7 @@
     "lint:secrets": "secretlint \"**/*\" \"!node_modules/**\" \"!dist/**\" \"!out/**\" \"!.next/**\" \"!package-lock.json\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc-alias --outDir .tsc-alias-out",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -33,6 +33,7 @@
     "markdownlint-cli": "^0.49.1",
     "prettier": "^3.8.0",
     "secretlint": "^11.0.0",
+    "tsc-alias": "^1.8.16",
     "typescript": "^5.9.0"
   }
 }
