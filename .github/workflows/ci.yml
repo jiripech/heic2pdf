@@ -1,0 +1,132 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: ['dev/*', 'feature/*']
+  pull_request:
+    branches: ['dev/*', 'feature/*']
+  workflow_call:
+    inputs:
+      node-version:
+        description: 'Node.js version'
+        required: false
+        type: string
+        default: '24'
+    outputs:
+      build-artifact:
+        description: 'Build artifact name'
+        value: ${{ jobs.build.outputs.artifact-name }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '24'
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & TypeCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version || env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm config set update-notifier false
+          npm ci
+
+      - name: Run secretlint
+        run: npm run lint:secrets
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Markdown lint
+        run: npm run lint:md
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: TypeCheck (TypeScript)
+        run: npm run typecheck
+
+  build:
+    name: Build
+    needs: lint-and-typecheck
+    runs-on: ubuntu-latest
+    outputs:
+      artifact-name: heic2pdf-pwa-build
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version || env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm config set update-notifier false
+          npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Upload build artifacts
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: fina-pwa-build
+          path: |
+            dist/
+            package.json
+            package-lock.json
+          retention-days: 1
+
+  test:
+    name: Tests
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version || env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm config set update-notifier false
+          npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run E2E Tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

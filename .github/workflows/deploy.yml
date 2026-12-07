@@ -1,0 +1,118 @@
+name: Deploy to VPS
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  NODE_VERSION: '24'
+  SSH_AUTH_SOCK: /tmp/ssh_agent.sock
+
+jobs:
+  ci:
+    name: Run CI Pipeline
+    uses: ./.github/workflows/ci.yml
+    with:
+      node-version: '24'
+    secrets: inherit
+
+  deploy:
+    name: Deploy to VPS
+    needs: ci
+    runs-on: self-hosted
+    if: startsWith(github.ref, 'refs/tags/v')
+    environment: production
+    permissions:
+      contents: read
+      actions: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: heic2pdf-pwa-build
+          path: .
+
+      - name: Setup SSH agent
+        run: |
+          eval "$(ssh-agent -a "$SSH_AUTH_SOCK")"
+          ssh-add - <<< "${{ secrets.VPS_SSH_KEY }}"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+        env:
+          SSH_AUTH_SOCK: /tmp/ssh_agent.sock
+
+      - name: Diagnostic - Verify Secrets
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          echo "🔍 Diagnostic check for VPS secrets..."
+          if [ -z "$VPS_HOST" ]; then echo "❌ VPS_HOST is MISSING"; else echo "✅ VPS_HOST is present (length: ${#VPS_HOST})"; fi
+          if [ -z "$VPS_USER" ]; then echo "❌ VPS_USER is MISSING"; else echo "✅ VPS_USER is present (length: ${#VPS_USER})"; fi
+          if [ -z "${{ secrets.VPS_SSH_KEY }}" ]; then echo "❌ VPS_SSH_KEY is MISSING"; else echo "✅ VPS_SSH_KEY is present"; fi
+
+      - name: Add server to known hosts
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          echo "🔑 Adding server to known hosts..."
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          echo "Host keys added for $VPS_HOST"
+
+      - name: Create backup on VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          echo "📦 Creating backup..."
+          ssh "$VPS_USER@$VPS_HOST" 'cp -r ./apps/heic2pdf ./backups/heic2pdf-backup-$(date +%Y%m%d-%H%M%S) 2>/dev/null || true'
+
+      - name: Deploy to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          echo "🚀 Deploying to VPS..."
+          echo "📤 Deploying static files to ~/apps/heic2pdf..."
+          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" --exclude-from='.rsyncignore' ./dist/ "$VPS_USER@$VPS_HOST:apps/heic2pdf/"
+          echo "Setting proper file permissions..."
+          ssh "$VPS_USER@$VPS_HOST" "find ./apps/heic2pdf -type f -exec chmod 644 {} \; 2>/dev/null || true"
+          # shellcheck disable=SC2029 # VPS_USER is meant to expand on the client side
+          ssh "$VPS_USER@$VPS_HOST" "chown -R ${VPS_USER}:www-data ./apps/heic2pdf 2>/dev/null || true"
+          echo "✅ Deployment completed!"
+
+      - name: Cleanup SSH agent
+        if: always()
+        run: |
+          if [ -n "$SSH_AGENT_PID" ]; then
+            kill "$SSH_AGENT_PID" || true
+          fi
+
+  verify:
+    name: Verify Deployment
+    needs: deploy
+    runs-on: self-hosted
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Wait for deployment stabilization
+        run: |
+          echo "⏳ Waiting 3 seconds for deployment to stabilize..."
+          sleep 3
+
+      - name: Run deployment verification
+        run: ./scripts/verify-deployment.sh

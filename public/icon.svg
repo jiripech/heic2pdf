@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">  
+  <rect x="52" y="52" width="408" height="408" rx="64" fill="none" stroke="#d0d0d0" stroke-width="2" />
+  <g fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 147 124 V 87 H 184" />
+    <path d="M 392 87 H 429 V 124" />
+    <path d="M 147 383 V 420 H 184" />
+    <path d="M 429 383 V 420 H 392" />
+  </g>
+  <path d="M 181 131 H 352 L 392 171 V 382 Q 392 400 374 400 H 199 Q 181 400 181 382 Z" fill="#e5e5e5" />
+  <path d="M 194 114 H 366 L 404 152 V 370 Q 404 388 386 388 H 212 Q 194 388 194 370 Z" fill="#ffffff" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M 366 114 V 140 Q 366 152 378 152 H 404 Z" fill="#cccccc" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" />
+  <g stroke="#111111" stroke-width="5" stroke-linecap="round">
+    <line x1="232" y1="173" x2="375" y2="173" />
+    <line x1="232" y1="196" x2="350" y2="196" />
+    <line x1="232" y1="219" x2="322" y2="219" />
+  </g>
+  <rect x="73" y="203" width="113" height="113" rx="20" fill="#1774e8" />
+  <text x="129.5" y="253" fill="#ffffff" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="37" text-anchor="middle" letter-spacing="1">HE</text>
+  <text x="129.5" y="295" fill="#ffffff" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="37" text-anchor="middle" letter-spacing="1">IC</text>
+  <path d="M 171 276 Q 214 252 257 274" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M 248 260 L 259 275 L 236 280" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="358" cy="306" r="23.5" fill="#1774e8" />
+  <path d="M 347 306 L 354.5 313.5 L 369 299" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 391 334 H 403 L 419 350 V 394 Q 419 402 411 402 H 396" fill="#ffffff" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M 403 334 V 346 Q 403 350 407 350 H 419 Z" fill="#cccccc" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+  <rect x="328" y="346" width="80" height="57" rx="10" fill="#111111" />
+  <text x="368" y="384" fill="#ffffff" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="26" text-anchor="middle" letter-spacing="0.5">PDF</text>
+</svg>

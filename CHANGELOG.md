@@ -1,0 +1,130 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.0.1] - 2026-12-07
+
+### Notable changes
+
+- Hardened PHP upload endpoint (`public/api/upload.php`) with:
+  - Bearer token authentication (configurable via `UPLOAD_API_KEY`)
+  - File size limits (configurable via `UPLOAD_MAX_SIZE_MB`, default 50 MB)
+  - MIME type verification using `finfo` (PDF only)
+  - Extension allowlist (`.pdf` only)
+  - Secure random filename generation (prevents collisions and traversal)
+  - In-memory rate limiting per IP (configurable via `UPLOAD_RATE_LIMIT`,
+    default 30 RPM)
+  - Security headers (CSP, HSTS, X-Frame-Options, etc.)
+  - CORS support (configurable via `UPLOAD_ALLOWED_ORIGIN`)
+  - Structured JSON logging to PHP error log
+  - Comprehensive error responses with appropriate HTTP status codes
+- Improved upload endpoint security posture (previously minimal validation)
+- Added new SVG icon created by Bing Image Creator
+- Added self-generated [AGENTS.md](AGENTS.md)
+
+## [0.0.0] - 2026-12-05
+
+- **Added Core Document Scanning Pipeline**
+  - HEIC/HEIF decoding via `heic2any` with native `createImageBitmap` fallback
+  - EXIF timestamp extraction via `exifr` for chronological grouping
+  - OpenCV.js 4.8.0 powered document detection (Canny + dilation, Otsu threshold fallback)
+  - Perspective correction via `cv.warpPerspective` at full resolution
+  - 32-dim L2-normalized visual signatures for layout similarity grouping
+
+- **Added Smart Multi-Page Auto-Grouping**
+  - Filename sequence detection (`page_1`, `page_2`, `doc-01`, etc.)
+  - Aspect ratio compatibility scoring
+  - EXIF/file capture timing proximity
+  - Visual paper/layout similarity (perceptual hash)
+  - Sequential camera numbering (`IMG_0001`, `IMG_0002`)
+
+- **Interactive UI (`DocScannerApp`)**
+  - Drag-and-drop multi-file upload (`.heic`, `.heif`, `.jpg`, `.png`, `.webp`)
+  - Real-time processing status with per-file progress
+  - Document groups with editable PDF filenames
+  - Per-page actions: Adjust Corners (4-corner drag modal), Rotate 90°, Move Left/Right, Split Out, Remove
+  - Document-level actions: Merge with previous, Download PDF
+  - Toolbar: Download All PDFs, Auto-Group Pages, Clear All
+
+- **PDF Generation**
+  - Multi-page PDF export via `jsPDF` (A4, auto portrait/landscape)
+  - Single-document and bulk download
+
+- **PWA / Offline Support**
+  - Service Worker (`public/sw.js`) caching app shell + OpenCV.js CDN asset
+  - Web App Manifest (`manifest.webmanifest`) with SVG icons (192×192, 512×512)
+  - Standalone display mode, theme color `#1e293b`
+  - Works 100% offline after first load
+
+- **Developer Experience**
+  - TypeScript strict mode across codebase
+  - ESLint + Prettier + markdownlint + secretlint
+  - Playwright E2E test suite (auto-cropping, grouping, manual adjustment, PDF export)
+  - Zero-dependency static server (`scripts/serve-dist.mjs`) for `dist/` preview
+  - Static export build (`output: 'export'`) → `dist/` ready for any static host
+
+### Fixed
+
+- OpenCV.js loading race condition (cancellation token in `loadOpenCvScript`)
+- Canvas memory leaks during batch processing (explicit context disposal)
+- Corner coordinate transformation on 90° rotation (proper quad remapping)
+
+### Security
+
+- No server-side processing required — all document handling runs client-side
+- Optional PHP upload endpoint is opt-in and hardened (see Unreleased)
+
+## [0.0.1] - 2025-11-20
+
+### Added
+
+- Initial project scaffold (Next.js 15, React 18, TypeScript)
+- Basic HEIC decoding and PDF generation proof-of-concept
+- Manual corner selection UI (predecessor to `CornerModal`)
+
+---
+
+## Release Notes Template
+
+When cutting a new release, use this template:
+
+```markdown
+## [X.Y.Z] - YYYY-MM-DD
+
+### Added
+
+- New features
+
+### Changed
+
+- Changes to existing functionality
+
+### Deprecated
+
+- Soon-to-be removed features
+
+### Removed
+
+- Removed features
+
+### Fixed
+
+- Bug fixes
+
+### Security
+
+- Vulnerability fixes
+```
+
+## Versioning Policy
+
+| Version Bump      | When                                                                      |
+| ----------------- | ------------------------------------------------------------------------- |
+| **Major** (X.0.0) | Breaking changes to public API, storage format, or required configuration |
+| **Minor** (0.Y.0) | New features, new endpoints, significant UX improvements                  |
+| **Patch** (0.0.Z) | Bug fixes, security patches, dependency updates, docs                     |
+
+Pre-releases use `-alpha.N`, `-beta.N`, `-rc.N` suffixes per SemVer.

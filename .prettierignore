@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+dist
+playwright-report
+test-results
+package-lock.json
+public/api
+public/version.txt
+DEV_NOTES.md
