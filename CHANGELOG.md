@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.4] - 2026-12-07
+
+### Fixed
+
+- **Fixed CI typecheck failure** — The `tsc --noEmit` command with `moduleResolution: "bundler"` (required by Next.js) cannot resolve TypeScript path aliases (`@/*`). The previous fix using `tsc-alias` ran after `tsc --noEmit`, so it never executed when type-checking failed.
+- **Root cause**: In CI, the workflow checks out a clean tag (e.g., `v0.0.3`) with no cached build artifacts, so `tsc --noEmit` fails immediately on unresolved imports before `tsc-alias` can run.
+
+### Changed
+
+- Created `tsconfig.typecheck.json` extending the main config but using `moduleResolution: "node"` which properly resolves path aliases during type-checking
+- Updated `typecheck` script to use `tsc --noEmit -p tsconfig.typecheck.json` (no longer requires `tsc-alias`)
+- Removed `tsc-alias` dependency (no longer needed)
+
 ## [0.0.3] - 2026-12-07
 
 ### Fixed
