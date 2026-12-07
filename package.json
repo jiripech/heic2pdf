@@ -1,6 +1,6 @@
 {
   "name": "heic2pdf",
-  "version": "0.0.5",
+  "version": "0.0.10",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,7 +11,7 @@
     "lint:secrets": "secretlint \"**/*\" \"!node_modules/**\" \"!dist/**\" \"!out/**\" \"!.next/**\" \"!package-lock.json\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test"
   },
   "dependencies": {
