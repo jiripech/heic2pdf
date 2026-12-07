@@ -55,6 +55,15 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Debug - TypeScript version
+        run: npx tsc --version
+
+      - name: Debug - Show tsconfig.typecheck.json
+        run: cat tsconfig.typecheck.json
+
+      - name: Debug - Trace module resolution for @/lib/grouping
+        run: npx tsc --noEmit -p tsconfig.typecheck.json --traceResolution 2>&1 | grep -A5 "grouping" || true
+
       - name: TypeCheck (TypeScript)
         run: npm run typecheck
 

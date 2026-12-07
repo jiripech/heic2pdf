@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.5] - 2026-12-07
+
+- **Fixed CI typecheck failure (take 2)** — The `tsconfig.typecheck.json` with `moduleResolution: "node"` requires `baseUrl` to be set for path aliases (`@/*`) to resolve. Without `baseUrl`, TypeScript's Node resolution strategy ignores the `paths` mapping.
+  - **Root cause**: `tsconfig.typecheck.json` extended the base config (which has `paths: { "@/*": ["./src/*"] }`) but didn't set `baseUrl: "."`, so path aliases were not resolved during type-checking in CI.
+
+- **Added debug instrumentation in CI** to trace TypeScript module resolution
+  to hopefully reveal the exact difference between local and CI environments:
+  - TypeScript version check
+  - `tsconfig.typecheck.json` content dump
+  - `--traceResolution` output for `@/lib/grouping` import
+
+- **Added** `baseUrl: "."` to `tsconfig.typecheck.json` compiler options
+
 ## [0.0.4] - 2026-12-07
 
 ### Fixed
