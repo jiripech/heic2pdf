@@ -19,6 +19,7 @@ jobs:
     uses: ./.github/workflows/ci.yml
     with:
       node-version: '24'
+      runner: self-hosted
     secrets: inherit
 
   deploy:

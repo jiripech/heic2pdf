@@ -12,6 +12,11 @@ on:
         required: false
         type: string
         default: '24'
+      runner:
+        description: 'GitHub Actions runner label'
+        required: false
+        type: string
+        default: 'ubuntu-latest'
     outputs:
       build-artifact:
         description: 'Build artifact name'
@@ -26,7 +31,7 @@ env:
 jobs:
   lint-and-typecheck:
     name: Lint & TypeCheck
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -61,7 +66,7 @@ jobs:
   build:
     name: Build
     needs: lint-and-typecheck
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     outputs:
       artifact-name: heic2pdf-pwa-build
     steps:
@@ -97,7 +102,7 @@ jobs:
   test:
     name: Tests
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
