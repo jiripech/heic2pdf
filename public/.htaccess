@@ -1,0 +1,17 @@
+# Deny access to hidden files and security-sensitive file types.
+# This applies recursively within the public web root.
+
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "(^\.|composer\.(json|lock)$|package(-lock)?\.json$|pnpm-lock\.yaml$|yarn\.lock$|\.env|.*\.(?:sh|bash|zsh|ksh|csh|fish|bat|cmd|ps1|py|rb|pl|cgi|sql(?:ite3?)?|db|bak|old|orig|dist|ini|log|conf|pem|key|crt|phar))$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(^\.|composer\.(json|lock)$|package(-lock)?\.json$|pnpm-lock\.yaml$|yarn\.lock$|\.env|.*\.(?:sh|bash|zsh|ksh|csh|fish|bat|cmd|ps1|py|rb|pl|cgi|sql(?:ite3?)?|db|bak|old|orig|dist|ini|log|conf|pem|key|crt|phar))$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

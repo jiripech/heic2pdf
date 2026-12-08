@@ -31,11 +31,15 @@ A Progressive Web App (PWA) built with Next.js 16 that converts `.heic`, `.heif`
 ```text
 heic2pdf/
 ├── public/
+│   ├── .htaccess             # Apache hardening for sensitive file access
 │   ├── sw.js                 # Service Worker (caches app shell + OpenCV.js)
 │   ├── manifest.webmanifest  # PWA manifest
 │   ├── icon.svg              # PWA icon (vector, all sizes)
 │   ├── version.txt           # Cache-busting version file
-│   └── api/upload.php        # (Optional) Server upload endpoint
+│   └── api/
+│       ├── upload.php        # (Optional) Server upload endpoint
+│       └── scanned_pdfs/
+│           └── .htaccess     # Denies direct web access to uploaded PDFs
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx        # Root layout + metadata
@@ -224,6 +228,8 @@ The `npm run build` command outputs a fully self-contained static site in `dist/
 - **GitHub Pages** — Push `dist/` to `gh-pages` branch
 - **Cloudflare Pages** — Connect repo, build command `npm run build`, output `dist/`
 - **Any static server** — `npx serve dist/` or the included `scripts/serve-dist.mjs`
+
+For Apache deployments, hardened `.htaccess` rules are included in `public/` (copied to `dist/` during build) to deny access to shell/config files and uploaded PDFs.
 
 ## License
 
