@@ -73,9 +73,6 @@ public/api/DB/test-credentials.json
 public/api/DB/api-debug.log
 # agent artifacts
 .gemini/
-.runner
-.credentials
-.credentials_rsaparams
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
