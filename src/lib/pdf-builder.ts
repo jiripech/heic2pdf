@@ -13,9 +13,7 @@ interface PortraitPageSpec {
   imageHeightMm: number;
 }
 
-async function toPortraitPageSpec(
-  page: DocumentGroup['pages'][number]
-): Promise<PortraitPageSpec> {
+async function toPortraitPageSpec(page: DocumentGroup['pages'][number]): Promise<PortraitPageSpec> {
   const isLandscape = page.width > page.height;
   if (!isLandscape) {
     const widthMm = page.width * PX_TO_MM;
