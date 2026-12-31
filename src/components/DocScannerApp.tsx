@@ -205,6 +205,27 @@ export function DocScannerApp() {
     setGroups((prev) => prev.map((g, idx) => (idx === gIdx ? { ...g, title } : g)));
   };
 
+  const handleDownloadGroupPdf = async (group: DocumentGroup, gIdx: number) => {
+    try {
+      await downloadGroupPdf(group, gIdx);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      setErrorMsg(`Failed to export PDF: ${message}`);
+      setStatus('PDF export failed. Please try again.');
+    }
+  };
+
+  const handleExportAllPdfs = async () => {
+    if (groups.length === 0) return;
+    try {
+      await exportAllPdfs(groups);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      setErrorMsg(`Failed to export all PDFs: ${message}`);
+      setStatus('Bulk PDF export failed. Please try again.');
+    }
+  };
+
   const handleRotatePage = async (gIdx: number, pIdx: number) => {
     const page = groups[gIdx]?.pages[pIdx];
     if (!page) return;
@@ -357,7 +378,7 @@ export function DocScannerApp() {
           id="exportAllBtn"
           type="button"
           disabled={groups.length === 0 || processing}
-          onClick={() => void exportAllPdfs(groups)}
+          onClick={() => void handleExportAllPdfs()}
         >
           Download All PDFs
         </button>
@@ -417,7 +438,7 @@ export function DocScannerApp() {
                 <button
                   type="button"
                   data-action="download-pdf"
-                  onClick={() => downloadGroupPdf(group, gIdx)}
+                  onClick={() => void handleDownloadGroupPdf(group, gIdx)}
                 >
                   Download PDF
                 </button>

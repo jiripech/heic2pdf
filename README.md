@@ -10,6 +10,7 @@ A Progressive Web App (PWA) built with Next.js 16 that converts `.heic`, `.heif`
 - **Interactive Corner Adjustment** — Manual 4-corner drag modal for fine-tuning crop boundaries
 - **Full Offline PWA** — Service Worker caches app shell + OpenCV.js CDN asset; works completely offline after first load
 - **Multi-Page PDF Export** — Client-side PDF generation via `jspdf` with per-document or bulk download
+- **Portrait PDF Pages** — Landscape scans are auto-rotated during export so every generated PDF page is portrait
 - **Page Management** — Rotate 90°, reorder, split, merge, and remove pages within documents
 - **EXIF Timestamp Preservation** — Captures original photo timestamps for chronological grouping
 
@@ -170,7 +171,7 @@ npm run lint:secrets
 
 ### 4. PDF Generation (`src/lib/pdf-builder.ts`)
 
-- `buildPdf(pages)` — Creates multi-page `jsPDF` instance (A4, portrait/landscape auto)
+- `buildPdf(pages)` — Creates multi-page `jsPDF` instance with portrait-only pages (landscape scans auto-rotated)
 - `downloadGroupPdf(group, index)` — Triggers browser download for single document
 - `exportAllPdfs(groups)` — Bulk downloads all documents as separate PDFs
 

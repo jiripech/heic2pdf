@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13] - 2026-12-31
+
+- **Changed** PDF export to produce portrait pages only
+  - Landscape page images are now rotated automatically during export so every generated PDF page is portrait
+- **Updated** transitive dependencies via `npm audit fix` to address Dependabot security alerts
+  - Updated vulnerable `minimatch` tree to patched versions (`11.0.31`, including `@isaacs/nonrecursive-glob-match@1.1.14`)
+  - Verified resolved versions for reported advisories (`smol-toml@1.9.1`, `js-yaml@5.5.1`, `katex@0.19.1`)
+- **Updated** documentation in README for portrait-only PDF export behavior
+
 ## [0.0.12] - 2026-12-08
 
 - **Added** missing script [verify-deployment.sh](scripts/verify-deployment.sh)
