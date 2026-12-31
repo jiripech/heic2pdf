@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- **Fixed** Playwright browser installation in CI to avoid `--with-deps` on `self-hosted` runners
+  - Uses `npx playwright install chromium` on self-hosted runners to avoid `apt/dpkg` lock failures during test setup
+  - Keeps `--with-deps` for GitHub-hosted runners and limits install scope to Chromium only
+
 ## [0.0.14] - 2026-12-31
 
 - **Fixed** function signature for toPortraitPageSpec
