@@ -123,7 +123,12 @@ jobs:
         run: npm run build
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium webkit
+        run: |
+          if [ "${{ inputs.runner || 'ubuntu-latest' }}" = "self-hosted" ]; then
+            npx playwright install chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
 
       - name: Run E2E Tests
         run: npm run test:e2e
